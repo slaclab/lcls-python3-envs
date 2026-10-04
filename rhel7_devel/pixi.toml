@@ -4,7 +4,7 @@
 # resulting prefix (.pixi/envs/default) exactly as it did with the mamba-created environment.
 #
 # Supply-chain cooldown: exclude-newer below tells pixi to ignore any conda-forge or PyPI release published
-# within the last 7 days, so a compromised release has time to be noticed and yanked before it can reach us.
+# within the last 3 days, so a compromised release has time to be noticed and yanked before it can reach us.
 # The cooldown applies only to packages fetched from a registry. Packages installed from a git URL are not
 # affected and always resolve to the current HEAD of their default branch.
 #
@@ -21,11 +21,11 @@
 name = "rhel7_devel"
 channels = ["conda-forge"]
 platforms = ["linux-64"]
-exclude-newer = "7d"
+exclude-newer = "3d"
 
 # SLAC-developed packages taken from PyPI with shorter cooldown
 [pypi-exclude-newer]
-pvua = "3d"
+pvua = "2d"
 
 [pypi-options.dependency-overrides]
 # slac-db still declares "SQLAlchemy>=1.4,<2", but that pin is stale and it works fine with 2.x.
