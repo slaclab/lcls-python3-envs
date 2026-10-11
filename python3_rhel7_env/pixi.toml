@@ -1,7 +1,7 @@
 # Pixi manifest for the python3_rhel7_env environment: the stable default environment, only updated via CATER requests.
 #
 # Supply-chain cooldown: exclude-newer below tells pixi to ignore any conda-forge or PyPI release published
-# within the last 7 days, so a compromised release has time to be noticed and yanked before it can reach us.
+# within the last 3 days, so a compromised release has time to be noticed and yanked before it can reach us.
 # The cooldown applies only to packages fetched from a registry. Packages installed from a git URL are not
 # affected and always resolve to the current HEAD of their default branch.
 #
@@ -18,7 +18,7 @@
 name = "python3_rhel7_env"
 channels = ["conda-forge"]
 platforms = ["linux-64"]
-exclude-newer = "7d"
+exclude-newer = "3d"
 
 [pypi-options.dependency-overrides]
 # slac-db still declares "SQLAlchemy>=1.4,<2", but that pin is stale and it works fine with 2.x.
@@ -43,7 +43,6 @@ dateparser = "*"
 deap = "*"
 dm-tree = "*"
 epics-base = "*"
-epicscorelibs = "*"
 flake8 = "*"
 google-api-python-client = "*"
 google-auth-httplib2 = "*"
@@ -134,6 +133,7 @@ xopt = "*"
 [pypi-dependencies]
 cheetah-accelerator = "*"
 cothread = "*"  # Version on conda-forge no longer updated past python 3.10
+epicscorelibs = "*"  # Keep on the PyPI side with p4p/pvxslibs: the conda-forge build is a shim over epics-base without the bundled libs and *_dsoinfo modules the PyPI p4p and pvxslibs wheels load
 gymnasium = "*"
 ipaddress = "*"
 matlab-wrapper = "*"

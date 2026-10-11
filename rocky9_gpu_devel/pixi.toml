@@ -4,7 +4,7 @@
 # resulting prefix (.pixi/envs/default) exactly as it did with the mamba-created environment.
 #
 # Supply-chain cooldown: exclude-newer below tells pixi to ignore any conda-forge or PyPI release published
-# within the last 7 days, so a compromised release has time to be noticed and yanked before it can reach us.
+# within the last 3 days, so a compromised release has time to be noticed and yanked before it can reach us.
 # The cooldown applies only to packages fetched from a registry. Packages installed from a git URL are not
 # affected and always resolve to the current HEAD of their default branch.
 #
@@ -25,7 +25,7 @@
 name = "rocky9_gpu_devel"
 channels = ["conda-forge"]
 platforms = [{ platform = "linux-64", cuda = "12.3" }]
-exclude-newer = "7d"
+exclude-newer = "3d"
 
 # SLAC-developed packages taken from PyPI with shorter cooldown
 [pypi-exclude-newer]
@@ -46,7 +46,6 @@ dateparser = "*"
 deap = "*"
 dm-tree = "*"
 epics-base = "*"
-epicscorelibs = "*"
 google-api-python-client = "*"
 google-auth-httplib2 = "*"
 google-auth-oauthlib = "*"
@@ -123,6 +122,7 @@ urllib3 = "*"
 # --- Packages from PyPI (subject to the exclude-newer cooldown) ---
 cheetah3 = "*"
 cothread = "*"  # Version on conda-forge no longer updated past python 3.10/numpy 1.X
+epicscorelibs = "*"  # Keep on the PyPI side with p4p/pvxslibs: the conda-forge build is a shim over epics-base without the bundled libs and *_dsoinfo modules the PyPI p4p and pvxslibs wheels load
 gymnasium = "*"
 ipaddress = "*"
 matlab-wrapper = "*"
@@ -149,7 +149,6 @@ lume-impact = { git = "https://github.com/ChristopherMayes/lume-impact" }
 ml_tto = { git = "https://github.com/slaclab/ml-tto" }
 mps_database = { git = "https://github.com/slaclab/mps_database" }
 pyemittance = { git = "https://github.com/slaclab/PyEmittance" }
-pyro-ppl = { git = "https://github.com/pyro-ppl/pyro.git" }  # Latest release (1.9.1) isn't python 3.12 compatible so install from latest source which is
 slacepics = { git = "https://github.com/slaclab/slacepics" }
 subprocessca = { git = "https://github.com/slaclab/subprocessca" }
 lume-bmad = { git = "https://github.com/lume-science/lume-bmad" }
