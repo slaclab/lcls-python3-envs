@@ -18,8 +18,8 @@ An environment with the GPU version of PyTorch for running on CUDA capable rocky
 
 Each environment is defined by a [pixi](https://pixi.sh) manifest, `pixi.toml`, in a directory named after the
 environment (for example `rhel7_devel/pixi.toml`). Nightly built ones solve that manifest fresh each night and save the
-resulting `pixi.lock` next to the published tarball. Each manifest sets `exclude-newer = "7d"`, so a conda-forge or PyPI
-release is not picked up until it has been published for at least 7 days. Packages installed from git are not delayed.
+resulting `pixi.lock` next to the published tarball. Each manifest sets `exclude-newer = "3d"`, so a conda-forge or PyPI
+release is not picked up until it has been published for at least 3 days. Packages installed from git are not delayed.
 
 ## Documentation
 
