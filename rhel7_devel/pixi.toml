@@ -166,6 +166,7 @@ lume-bmad = { git = "https://github.com/lume-science/lume-bmad" }
 lume-cheetah = { git = "https://github.com/lume-science/lume-cheetah" }
 lume-torch = { git = "https://github.com/lume-science/lume-torch" }
 lume-pva = { git = "https://github.com/lume-science/lume-pva" }
+lume-applications = { git = "https://github.com/lume-science/lume-applications" }
 #slac-db = { git = "https://github.com/slaclab/slac-db" }  # Let something else install slac-db to avoid conflicting versions error
 #slac-devices = { git = "https://github.com/slaclab/slac-devices" }  # Is pulled by slac-measurements, will also have conflicting versions error if both are included
 slac-measurements = { git = "https://github.com/slaclab/slac-measurements" }
