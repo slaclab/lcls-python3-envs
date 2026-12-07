@@ -31,6 +31,12 @@ exclude-newer = "3d"
 [pypi-exclude-newer]
 pvua = "3d"
 
+[pypi-options.dependency-overrides]
+# pykern (pulled in via slac-db) still pins "black~=24.2" (i.e. <25), which conflicts with the current conda-forge
+# black (26.x) and makes the resolver fall back to a 2021 pykern that no longer builds. pykern only uses black as a
+# formatter, so widen the constraint.
+black = ">=24"
+
 [dependencies]
 alembic = "*"
 bmad = "*"
@@ -61,6 +67,7 @@ jinja2 = "*"
 jupyter = "*"
 jupyterlab = "*"
 kafka-python = "*"
+keras = "*"
 libensemble = "*"
 lightning = "*"
 matplotlib = "*"
@@ -68,7 +75,7 @@ mkdocs = "*"
 mkdocstrings = "*"
 mkdocs-material = "*"
 mkdocs-jupyter = "*"
-mlflow = ">=2.22.0"
+mlflow = ">2"
 mock = "*"
 mpi = "*"
 mpi4py = "*"
@@ -104,6 +111,7 @@ python-vxi11 = "*"
 pytorch-gpu = "*"
 pytz = "*"
 pyzmq = "*"
+qtawesome = "*"
 qtpy = "*"
 requests = "*"
 scikit-learn = "*"
@@ -114,12 +122,14 @@ six = "*"
 sqlite = "*"
 sqlalchemy = "*"
 pytables = "*"
+tenacity = "*"
 tensorboard = "*"
 treelib = "*"
 urllib3 = "*"
 
 [pypi-dependencies]
 # --- Packages from PyPI (subject to the exclude-newer cooldown) ---
+cheetah-accelerator = "*"
 cheetah3 = "*"
 cothread = "*"  # Version on conda-forge no longer updated past python 3.10/numpy 1.X
 epicscorelibs = "*"  # Keep on the PyPI side with p4p/pvxslibs: the conda-forge build is a shim over epics-base without the bundled libs and *_dsoinfo modules the PyPI p4p and pvxslibs wheels load
@@ -136,7 +146,6 @@ slac-alarm-manager = "*"
 # The key must be the distribution name the project declares in its pyproject.toml/setup.py, which is not
 # always the same as the repository name.
 badger-opt = { git = "https://github.com/xopt-org/Badger" }
-cheetah-accelerator = { git = "https://github.com/desy-ml/cheetah" }
 edef = { git = "https://github.com/slaclab/edef" }
 edlgenerator = { git = "https://github.com/slaclab/edlgenerator" }
 edmbutton = { git = "https://github.com/slaclab/edmbutton" }
@@ -149,12 +158,14 @@ lume-impact = { git = "https://github.com/ChristopherMayes/lume-impact" }
 ml_tto = { git = "https://github.com/slaclab/ml-tto" }
 mps_database = { git = "https://github.com/slaclab/mps_database" }
 pyemittance = { git = "https://github.com/slaclab/PyEmittance" }
+slac-measurements = { git = "https://github.com/slaclab/slac-measurements" }
 slacepics = { git = "https://github.com/slaclab/slacepics" }
 subprocessca = { git = "https://github.com/slaclab/subprocessca" }
 lume-bmad = { git = "https://github.com/lume-science/lume-bmad" }
 lume-cheetah = { git = "https://github.com/lume-science/lume-cheetah" }
 lume-torch = { git = "https://github.com/lume-science/lume-torch" }
 lume-pva = { git = "https://github.com/lume-science/lume-pva" }
+lume-applications = { git = "https://github.com/lume-science/lume-applications" }
 xopt = { git = "https://github.com/xopt-org/Xopt" }
 bax_algorithms = { git = "https://github.com/xopt-org/bax_algorithms" }
 virtual-accelerator = { git = "https://github.com/slaclab/virtual-accelerator.git" }
